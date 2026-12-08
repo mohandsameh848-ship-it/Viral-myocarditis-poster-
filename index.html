@@ -29,7 +29,9 @@ h1 span{background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-bac
 .ecg path{fill:none;stroke:var(--brand2);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:700;stroke-dashoffset:700;animation:draw 3s linear infinite}
 @keyframes draw{to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){.ecg path{animation:none;stroke-dashoffset:0}}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin:24px 0}
+.grid{display:grid;grid-template-columns:1fr;gap:18px;margin:24px auto;max-width:760px}
+.video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;margin-top:4px}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ylink{font-size:.88rem;text-align:center}.ylink a{color:var(--brand);font-weight:600}
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 10px 30px -18px var(--glow);display:flex;flex-direction:column;gap:10px}
 .num{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800;background:linear-gradient(135deg,var(--brand),var(--brand2))}
 .card h2{margin:4px 0 0;font-size:1.25rem}
@@ -68,8 +70,9 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:14px 0 32px
   <article class="card">
     <div class="num">2</div>
     <h2>Watch the tutorial video</h2>
-    <p>A short video explaining the idea of the poster and the main findings step by step.</p>
-    <a class="btn" id="videoBtn" href="#" target="_blank" rel="noopener">▶ Watch the video</a>
+    <p>A short video (1 min) explaining the idea of the poster and the main findings step by step.</p>
+    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/p3e54B-Y6LQ" title="Tutorial video" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <p class="ylink">Video not playing? <a id="videoBtn" href="#" target="_blank" rel="noopener">Open it on YouTube</a></p>
   </article>
   <article class="card">
     <div class="num">3</div>
@@ -99,7 +102,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:14px 0 32px
 <script>
 // ===== Edit links here =====
 var CONFIG = {
-  videoUrl: "https://www.youtube.com/", // TODO: replace with the real video link
+  videoUrl: "https://youtu.be/p3e54B-Y6LQ",
   preUrl: "https://docs.google.com/forms/d/e/1FAIpQLSebRBr55Hbx9nIbmYI5B-GJYbgUZxU8erxuIeF-vR_Zzsep0A/viewform",
   postUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdv6frZ-T67RAC-IjkVXzncoM5sVfiRVUGD9XhgntXnU8cM-Q/viewform"
 };
